@@ -1,8 +1,10 @@
 {% extends 'base.html' %}
 {% block content %}
 <div class="hero">
-    <h1>Secure Role-Based Access Control</h1>
-    <p>A unified portal for Students, Managers, and HODs. Experience seamless navigation, restricted views, and a dedicated workspace tailored for your role.</p>
+    <h1>Campus Flow AI</h1>
+    <h2 style="font-size: 1.5rem; font-weight: 600; margin-top: 1rem; color: var(--text-muted);">Intelligent Document Request and Approval Framework</h2>
+    <p style="margin-top: 0.5rem; font-size: 1rem; color: var(--text-muted);">M S Ramaiah University of Applied Sciences</p>
+    <p style="margin-top: 1.5rem; max-width: 700px; margin-left: auto; margin-right: auto;">AI-powered validation system that automatically analyzes student requests and intelligently routes them to the appropriate authority based on comprehensive validation scores.</p>
     <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
         {% if session.get('user_id') %}
             <a href="{{ url_for('main.' + session.get('role') + '_dashboard') }}" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Go to Dashboard</a>

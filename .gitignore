@@ -1,6 +1,32 @@
+# Python virtual environment
 venv/
 __pycache__/
 *.pyc
+
+# Environment variables
 .env
+
+# IDE settings
 .idea/
 .vscode/
+
+# Documentation archive (personal use only)
+docs_archive/
+
+# Kiro AI artifacts
+.kiro/
+.qodo/
+.sixth/
+
+# Temporary files
+*.log
+*.tmp
+200
+
+# Test/sample files
+check_*.py
+add_phone_column.sql
+
+# Certificate generation folder (if contains test data)
+certificates/digital sign/venv/
+digital_sign/venv/

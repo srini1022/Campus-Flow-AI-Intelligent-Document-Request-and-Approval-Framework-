@@ -39,6 +39,8 @@ CREATE TABLE `requests` (
   `batch` varchar(50) DEFAULT NULL,
   `study_mode` varchar(20) DEFAULT NULL,
   `digital_signature` longtext,
+  `public_key` text,
+  `request_hash` varchar(64) DEFAULT NULL,
   `rejection_reason` text,
   PRIMARY KEY (`request_id`),
   KEY `requests_ibfk_1` (`student_id`),

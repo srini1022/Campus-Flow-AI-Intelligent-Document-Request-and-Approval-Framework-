@@ -6,6 +6,19 @@
         <p style="color: var(--text-muted); font-size: 0.9rem;">Join the RBAC Portal</p>
     </div>
     
+    <!-- Student Registration Disabled Notice -->
+    <div style="background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem;">
+        <h4 style="color: #856404; margin: 0 0 0.5rem 0; font-size: 1rem;">
+            ⚠️ Student Registration Disabled
+        </h4>
+        <p style="color: #856404; margin: 0; font-size: 0.9rem;">
+            Students cannot register themselves. Student accounts are created by the admin through the pre-registration system.
+        </p>
+        <p style="color: #856404; margin: 0.5rem 0 0 0; font-size: 0.85rem;">
+            <strong>Students:</strong> Contact your admin to get your login credentials.
+        </p>
+    </div>
+    
     <form method="POST" action="{{ url_for('main.register') }}" id="registerForm">
         <div class="form-group">
             <label for="username">Username</label>
@@ -23,38 +36,10 @@
             <label for="role">Role</label>
             <select id="role" name="role" class="form-control" required>
                 <option value="" disabled selected>Select your role</option>
-                <option value="student">Student</option>
+                <option value="student" disabled>Student (Disabled - Contact Admin)</option>
                 <option value="manager">Manager</option>
                 <option value="hod">HOD</option>
             </select>
-        </div>
-
-        <!-- Extra details for Students -->
-        <div id="studentFields" class="hidden fade-in">
-            <div class="form-group">
-                <label for="name">Full Name</label>
-                <input type="text" id="name" name="name" class="form-control">
-            </div>
-            <div class="form-group">
-                <label for="usn">USN</label>
-                <input type="text" id="usn" name="usn" class="form-control">
-            </div>
-            <div class="form-group">
-                <label for="department">Department</label>
-                <input type="text" id="department" name="department" class="form-control">
-            </div>
-            <div class="form-group">
-                <label for="semester">Semester</label>
-                <input type="number" id="semester" name="semester" class="form-control" min="1" max="8">
-            </div>
-            <div class="form-group">
-                <label for="fee_status">Fee Status</label>
-                <select id="fee_status" name="fee_status" class="form-control">
-                    <option value="" disabled selected>Select Initial Status</option>
-                    <option value="Paid">Paid</option>
-                    <option value="Pending">Pending</option>
-                </select>
-            </div>
         </div>
 
         <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 0.75rem;">Register</button>
@@ -63,27 +48,4 @@
         <a href="{{ url_for('main.login') }}" style="color: var(--primary); text-decoration: none; font-weight: 500;">Already have an account? Log In</a>
     </div>
 </div>
-{% endblock %}
-
-{% block scripts %}
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const roleSelect = document.getElementById('role');
-        const studentFields = document.getElementById('studentFields');
-        const studentInputs = studentFields.querySelectorAll('input, select');
-
-        roleSelect.addEventListener('change', function() {
-            if (this.value === 'student') {
-                studentFields.classList.remove('hidden');
-                studentInputs.forEach(input => input.setAttribute('required', 'required'));
-            } else {
-                studentFields.classList.add('hidden');
-                studentInputs.forEach(input => {
-                    input.removeAttribute('required');
-                    input.value = ''; // clear on hide
-                });
-            }
-        });
-    });
-</script>
 {% endblock %}

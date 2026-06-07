@@ -20,12 +20,12 @@
                 Applicant Details (Auto-filled)
             </p>
             {% if student %}
-            <div class="info-item"><span class="info-label">Name</span><span class="info-value">{{ student.name }}</span></div>
-            <div class="info-item"><span class="info-label">USN</span><span class="info-value">{{ student.usn }}</span></div>
-            <div class="info-item"><span class="info-label">Department</span><span class="info-value">{{ student.department }}</span></div>
-            <div class="info-item"><span class="info-label">Semester</span><span class="info-value">{{ student.semester }}</span></div>
+            <div class="info-item"><span class="info-label">Name</span><span class="info-value">{{ student['name'] }}</span></div>
+            <div class="info-item"><span class="info-label">USN</span><span class="info-value">{{ student['usn'] }}</span></div>
+            <div class="info-item"><span class="info-label">Department</span><span class="info-value">{{ student['department'] }}</span></div>
+            <div class="info-item"><span class="info-label">Semester</span><span class="info-value">{{ student['semester'] }}</span></div>
             <div class="info-item" style="border-bottom:none; margin-bottom:0; padding-bottom:0;">
-                <span class="info-label">Email</span><span class="info-value">{{ student.email }}</span>
+                <span class="info-label">Email</span><span class="info-value">{{ student['email'] }}</span>
             </div>
             {% else %}
             <p style="color:var(--danger); font-size:0.9rem;">⚠ Student profile not found. Please contact admin.</p>
@@ -51,7 +51,7 @@
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                 <div class="form-group">
                     <label for="form_email" style="font-weight:600; font-size:0.9rem;">Email ID <span style="color:var(--danger);">*</span></label>
-                    <input type="email" name="form_email" id="form_email" class="form-control" value="{{ student.email }}" required>
+                    <input type="email" name="form_email" id="form_email" class="form-control" value="{{ student['email'] }}" required>
                 </div>
                 <div class="form-group">
                     <label for="pin_code" style="font-weight:600; font-size:0.9rem;">Area PIN Code <span style="color:var(--danger);">*</span></label>
@@ -63,22 +63,35 @@
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                 <div class="form-group">
                     <label for="register_number" style="font-weight:600; font-size:0.9rem;">Register Number <span style="color:var(--danger);">*</span></label>
-                    <input type="text" name="register_number" id="register_number" class="form-control" value="{{ student.usn }}" required>
+                    <input type="text" name="register_number" id="register_number" class="form-control" value="{{ student['usn'] }}" required>
                 </div>
                 <div class="form-group">
                     <label for="course" style="font-weight:600; font-size:0.9rem;">Course <span style="color:var(--danger);">*</span></label>
-                    <input type="text" name="course" id="course" class="form-control" value="{{ student.department }}" required>
+                    <select name="course" id="course" class="form-control" required>
+                        <option value="">-- Select Course --</option>
+                        <option value="Computer Science and Engineering" {% if student['department'] == 'Computer Science and Engineering' %}selected{% endif %}>Computer Science and Engineering</option>
+                        <option value="Electronics and Communication Engineering" {% if student['department'] == 'Electronics and Communication Engineering' %}selected{% endif %}>Electronics and Communication Engineering</option>
+                        <option value="Mechanical Engineering" {% if student['department'] == 'Mechanical Engineering' %}selected{% endif %}>Mechanical Engineering</option>
+                        <option value="Civil Engineering" {% if student['department'] == 'Civil Engineering' %}selected{% endif %}>Civil Engineering</option>
+                        <option value="Electrical and Electronics Engineering" {% if student['department'] == 'Electrical and Electronics Engineering' %}selected{% endif %}>Electrical and Electronics Engineering</option>
+                        <option value="Information Science and Engineering" {% if student['department'] == 'Information Science and Engineering' %}selected{% endif %}>Information Science and Engineering</option>
+                    </select>
                 </div>
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                 <div class="form-group">
                     <label for="faculty" style="font-weight:600; font-size:0.9rem;">Faculty / School <span style="color:var(--danger);">*</span></label>
-                    <input type="text" name="faculty" id="faculty" class="form-control" required placeholder="E.g. Engineering">
+                    <select name="faculty" id="faculty" class="form-control" required>
+                        <option value="">-- Select Faculty --</option>
+                        <option value="FET" {% if student.get('faculty') == 'FET' %}selected{% endif %}>FET (Faculty of Engineering and Technology)</option>
+                        <option value="FAD" {% if student.get('faculty') == 'FAD' %}selected{% endif %}>FAD (Faculty of Arts and Design)</option>
+                        <option value="FNS" {% if student.get('faculty') == 'FNS' %}selected{% endif %}>FNS (Faculty of Natural Sciences)</option>
+                    </select>
                 </div>
                 <div class="form-group">
                     <label for="batch" style="font-weight:600; font-size:0.9rem;">Batch (Year) <span style="color:var(--danger);">*</span></label>
-                    <input type="text" name="batch" id="batch" class="form-control" required placeholder="E.g. 2020-2024">
+                    <input type="text" name="batch" id="batch" class="form-control" required placeholder="E.g. 2022 or 2022-2026">
                 </div>
             </div>
 
@@ -114,15 +127,6 @@
                     placeholder="Dear Sir/Mam, I hereby request the issue of the above document for the purpose of..."></textarea>
             </div>
 
-            <!-- Cryptographic Digital Signature -->
-            <div class="form-group">
-                <label style="font-weight:600; font-size:0.9rem;">Cryptographic Digital Signature (.pem) <span style="color:var(--danger);">*</span></label>
-                <div style="border: 2px dashed var(--border); border-radius: 8px; background: #fff; margin-top: 0.5rem; padding: 1.5rem; text-align: center;">
-                    <input type="file" name="private_key" id="private_key" accept=".pem" required class="form-control" style="border: none; padding: 0; background: transparent;">
-                </div>
-                <small style="color: var(--text-muted); display: block; margin-top: 0.3rem;">Upload your private_key.pem file to mathematically sign this document.</small>
-            </div>
-
             <button type="submit" class="btn btn-primary" id="submit-request-btn" style="width:100%; padding:0.8rem; font-size:1rem; margin-top: 1rem;">
                 Submit Request
             </button>
@@ -134,30 +138,17 @@
     <!-- RIGHT: Student Card + Request Stats -->
     <div style="display:flex; flex-direction:column; gap:1.5rem;">
 
-        <!-- Digital Identity Generator -->
-        <div class="dash-card" style="border-top: 4px solid #10B981; margin-bottom: 1.5rem;">
-            <h3>🔐 My Digital Identity</h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
-                Generate an RSA Cryptographic Key Pair to sign documents. Your Public Key will be registered, and your Private Key will download.
-            </p>
-            <form action="{{ url_for('main.generate_keys') }}" method="POST">
-                <button type="submit" class="btn btn-outline" style="width: 100%; border-color: #10B981; color: #10B981; font-weight: 600;">
-                    Generate Identity (.pem)
-                </button>
-            </form>
-        </div>
-
         <!-- Student ID Card -->
         <div class="dash-card" style="border-top: 4px solid var(--primary);">
             <h3>🎓 My Profile</h3>
             {% if student %}
-            <div class="info-item"><span class="info-label">Name</span><span class="info-value">{{ student.name }}</span></div>
-            <div class="info-item"><span class="info-label">USN</span><span class="info-value">{{ student.usn }}</span></div>
-            <div class="info-item"><span class="info-label">Department</span><span class="info-value">{{ student.department }}</span></div>
-            <div class="info-item"><span class="info-label">Semester</span><span class="info-value">{{ student.semester }}</span></div>
+            <div class="info-item"><span class="info-label">Name</span><span class="info-value">{{ student['name'] }}</span></div>
+            <div class="info-item"><span class="info-label">USN</span><span class="info-value">{{ student['usn'] }}</span></div>
+            <div class="info-item"><span class="info-label">Department</span><span class="info-value">{{ student['department'] }}</span></div>
+            <div class="info-item"><span class="info-label">Semester</span><span class="info-value">{{ student['semester'] }}</span></div>
             <div class="info-item" style="border-bottom:none; margin-bottom:0; padding-bottom:0;">
                 <span class="info-label">Fee Status</span>
-                <span class="info-value status-badge status-{{ student.fee_status|lower }}">{{ student.fee_status }}</span>
+                <span class="info-value status-badge status-{{ student['fee_status']|lower }}">{{ student['fee_status'] }}</span>
             </div>
             {% else %}
             <p style="color: var(--text-muted);">Profile not found.</p>
@@ -200,8 +191,27 @@
 <div style="width: 100%; max-width: 1100px; margin-top: 2rem;">
     <div class="dash-card">
         <h3>📂 My Request History</h3>
+        
         {% if requests %}
-        <div class="table-responsive">
+        <!-- Search and Filter Bar -->
+        <div class="search-filter-bar">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchRequests" placeholder="Search requests... (Ctrl+K)" />
+            </div>
+            <select id="statusFilter" class="filter-select">
+                <option value="">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+            <button onclick="exportToCSV('requestHistory', 'my_requests.csv')" class="export-btn">
+                <i class="fas fa-download"></i> Export CSV
+            </button>
+        </div>
+        
+        <div class="table-responsive" id="requestHistory">
             <table class="data-table">
                 <thead>
                     <tr>
@@ -215,22 +225,70 @@
                 <tbody>
                     {% for req in requests %}
                     <tr>
-                        <td style="font-weight:600; color:var(--primary);">#{{ req.request_id }}</td>
-                        <td><strong>{{ req.request_type }}</strong></td>
+                        <td style="font-weight:600; color:var(--primary);">#{{ req['request_id'] }}</td>
+                        <td><strong>{{ req['request_type'] }}</strong></td>
                         <td style="max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"
-                            title="{{ req.reason }}">{{ req.reason }}</td>
+                            title="{{ req['reason'] }}">{{ req['reason'] }}</td>
                         <td>
-                            <span class="status-badge status-{{ req.status | lower | replace('_', '-') }}">
-                                {{ req.status | replace('_', ' ') }}
+                            <!-- Request Timeline -->
+                            {% if req['status'] in ['PENDING_MANAGER', 'PENDING_HOD', 'APPROVED', 'REJECTED', 'CANCELLED'] %}
+                            <div class="request-timeline" style="margin-bottom: 0.75rem; padding: 0.5rem; font-size: 0.75rem;">
+                                <div class="timeline-step completed">
+                                    <div class="timeline-icon" style="width: 24px; height: 24px; font-size: 0.7rem;">✓</div>
+                                </div>
+                                <div class="timeline-step {{ 'completed' if req['status'] in ['PENDING_HOD', 'APPROVED', 'REJECTED'] else 'active' if req['status'] == 'PENDING_MANAGER' else '' }}">
+                                    <div class="timeline-icon" style="width: 24px; height: 24px; font-size: 0.7rem;">
+                                        {{ '✓' if req['status'] in ['PENDING_HOD', 'APPROVED', 'REJECTED'] else '2' }}
+                                    </div>
+                                </div>
+                                <div class="timeline-step {{ 'completed' if req['status'] in ['APPROVED', 'REJECTED'] else 'active' if req['status'] == 'PENDING_HOD' else '' }}">
+                                    <div class="timeline-icon" style="width: 24px; height: 24px; font-size: 0.7rem;">
+                                        {{ '✓' if req['status'] in ['APPROVED', 'REJECTED'] else '3' }}
+                                    </div>
+                                </div>
+                                <div class="timeline-step {{ 'completed' if req['status'] == 'APPROVED' else '' }}">
+                                    <div class="timeline-icon" style="width: 24px; height: 24px; font-size: 0.7rem;">
+                                        {{ '✓' if req['status'] == 'APPROVED' else '4' }}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            <span class="status-badge status-{{ req['status'] | lower | replace('_', '-') }}">
+                                {{ req['status'] | replace('_', ' ') }}
                             </span>
-                            {% if req.status == 'REJECTED' and req.rejection_reason %}
+                            {% if req['score'] %}
+                            <div style="margin-top: 0.5rem;">
+                                <button onclick="showValidationModal({{ req['request_id'] }})" style="display: inline-block; padding: 0.3rem 0.6rem; background: #3b82f6; color: white; border: none; border-radius: 4px; font-size: 0.8rem; cursor: pointer;">
+                                    🤖 View AI Analysis ({{ req['score'] }}/100)
+                                </button>
+                            </div>
+                            {% endif %}
+                            {% if req['status'] == 'REJECTED' and req['rejection_reason'] %}
                             <div style="margin-top: 0.5rem; font-size: 0.8rem; color: #991B1B; background: #FEE2E2; padding: 0.4rem; border-radius: 4px; border-left: 3px solid #DC2626; max-width: 250px;">
-                                <strong>Reason:</strong> {{ req.rejection_reason }}
+                                <strong>Rejection Reason:</strong> {{ req['rejection_reason'] }}
+                            </div>
+                            {% endif %}
+                            {% if req['status'] == 'PENDING_MANAGER' and req['hod_rejection_reason'] %}
+                            <div style="margin-top: 0.5rem; font-size: 0.8rem; color: #92400E; background: #FEF3C7; padding: 0.4rem; border-radius: 4px; border-left: 3px solid #F59E0B; max-width: 250px;">
+                                <strong>HOD Returned to Manager:</strong> {{ req['hod_rejection_reason'] }}
+                            </div>
+                            {% endif %}
+                            {% if req['status'] == 'CANCELLED' and req['agent_routing_explanation'] %}
+                            <div style="margin-top: 0.5rem; font-size: 0.8rem; color: #991B1B; background: #FEE2E2; padding: 0.4rem; border-radius: 4px; border-left: 3px solid #DC2626; max-width: 250px;">
+                                <strong>Agent Cancelled:</strong> {{ req['agent_routing_explanation']['reason'] if req['agent_routing_explanation'] is mapping else 'Request cancelled by validation agent' }}
+                            </div>
+                            {% endif %}
+                            {% if req['status'] == 'APPROVED' and req['certificate_id'] %}
+                            <div style="margin-top: 0.5rem;">
+                                <a href="{{ url_for('main.student_download_certificate', request_id=req['request_id']) }}" style="display: inline-block; padding: 0.3rem 0.6rem; background: #27ae60; color: white; text-decoration: none; border-radius: 4px; font-size: 0.8rem;">
+                                    <i class="fas fa-download"></i> Download Certificate
+                                </a>
                             </div>
                             {% endif %}
                         </td>
                         <td style="color:var(--text-muted); font-size:0.9rem;">
-                            {{ req.created_at.strftime('%d %b %Y, %I:%M %p') }}
+                            {{ req['created_at'].strftime('%d %b %Y, %I:%M %p') }}
                         </td>
                     </tr>
                     {% endfor %}
@@ -246,5 +304,171 @@
         {% endif %}
     </div>
 </div>
+
+<!-- AI Validation Modal -->
+<div id="validationModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; overflow-y: auto;">
+    <div style="max-width: 900px; margin: 2rem auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h2 style="margin: 0; color: #1e40af;">🤖 AI Validation Analysis</h2>
+            <div style="display: flex; gap: 0.5rem;">
+                <button onclick="printAnalysis()" class="print-analysis-btn">
+                    <i class="fas fa-print"></i> Print Report
+                </button>
+                <button onclick="closeValidationModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #6b7280;">&times;</button>
+            </div>
+        </div>
+        <div id="validationContent"></div>
+    </div>
+</div>
+
+<script>
+// Store validation data for each request
+const validationData = {
+    {% for req in requests %}
+    {% if req['routing_explanation'] %}
+    {{ req['request_id'] }}: {
+        ...{{ req['routing_explanation'] | tojson }},
+        score: {{ req['score'] or req['agent_score'] or 0 }},
+        overall_score: {{ req['score'] or req['agent_score'] or 0 }}
+    },
+    {% endif %}
+    {% endfor %}
+};
+
+function showValidationModal(requestId) {
+    const data = validationData[requestId];
+    if (!data) {
+        alert('No validation data available for this request.');
+        return;
+    }
+    
+    const content = document.getElementById('validationContent');
+    const scoreBreakdown = data.score_breakdown || {};
+    
+    // Build HTML
+    let html = `
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <div style="font-size: 0.9rem; opacity: 0.9; margin-bottom: 0.5rem;">Overall Validation Score</div>
+                    <div style="font-size: 3rem; font-weight: 800;">${data.score || data.overall_score || 0}/100</div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 0.9rem; opacity: 0.9; margin-bottom: 0.5rem;">Confidence Level</div>
+                    <div style="font-size: 2rem; font-weight: 700;">${data.confidence || 0}%</div>
+                </div>
+            </div>
+            <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.3);">
+                <div style="font-size: 0.9rem; opacity: 0.9; margin-bottom: 0.3rem;">Routing Decision</div>
+                <div style="font-size: 1.2rem; font-weight: 600;">${data.routing_decision || 'Unknown'}</div>
+            </div>
+        </div>
+        
+        <h3 style="margin-bottom: 1rem; color: #374151;">📊 Layer-by-Layer Analysis</h3>
+    `;
+    
+    // Layer 1: Completeness
+    if (scoreBreakdown.completeness) {
+        const c = scoreBreakdown.completeness;
+        html += createLayerCard('1', 'Data Completeness', c.score, c.max, c.percentage, c.status, c.description);
+    }
+    
+    // Layer 2: Database Match
+    if (scoreBreakdown.database_match) {
+        const d = scoreBreakdown.database_match;
+        html += createLayerCard('2', 'Database Matching', d.score, d.max, d.percentage, d.status, d.description);
+    }
+    
+    // Layer 3: Consistency
+    if (scoreBreakdown.consistency) {
+        const c = scoreBreakdown.consistency;
+        html += createLayerCard('3', 'Internal Consistency', c.score, c.max, c.percentage, c.status, c.description);
+    }
+    
+    // Layer 4: Format Validity
+    if (scoreBreakdown.format_validity) {
+        const f = scoreBreakdown.format_validity;
+        html += createLayerCard('4', 'Format Validation', f.score, f.max, f.percentage, f.status, f.description);
+    }
+    
+    // Layer 5: Contextual Intelligence
+    if (scoreBreakdown.contextual_intelligence) {
+        const ctx = scoreBreakdown.contextual_intelligence;
+        html += createLayerCard('5', 'Contextual Intelligence', ctx.score, ctx.max, ctx.percentage, ctx.status, ctx.description);
+    }
+    
+    // Layer 6: Fraud Detection
+    if (scoreBreakdown.fraud_detection) {
+        const fr = scoreBreakdown.fraud_detection;
+        html += createLayerCard('6', 'Fraud Detection', fr.score, fr.max, fr.percentage, fr.status, fr.description);
+    }
+    
+    // AI Reasoning
+    if (data.ai_reasoning) {
+        html += `
+            <div style="background: #f3f4f6; padding: 1rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid #3b82f6;">
+                <h4 style="margin: 0 0 0.5rem 0; color: #1f2937;">💡 AI Reasoning</h4>
+                <p style="margin: 0; color: #4b5563; line-height: 1.6;">${data.ai_reasoning}</p>
+            </div>
+        `;
+    }
+    
+    // Issues Found
+    if (data.issues_found && data.issues_found.length > 0) {
+        html += `
+            <div style="background: #fef3c7; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #f59e0b;">
+                <h4 style="margin: 0 0 0.5rem 0; color: #92400e;">⚠️ Issues Detected</h4>
+                <ul style="margin: 0; padding-left: 1.5rem; color: #78350f;">
+                    ${data.issues_found.map(issue => `<li>${issue}</li>`).join('')}
+                </ul>
+            </div>
+        `;
+    }
+    
+    content.innerHTML = html;
+    document.getElementById('validationModal').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+function createLayerCard(number, title, score, max, percentage, status, description) {
+    const statusColor = status === '✅' ? '#10b981' : '#f59e0b';
+    const bgColor = status === '✅' ? '#d1fae5' : '#fef3c7';
+    
+    return `
+        <div style="background: white; border: 2px solid #e5e7eb; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <div style="background: ${bgColor}; color: ${statusColor}; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem;">
+                        ${number}
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; color: #1f2937;">${title}</div>
+                        <div style="font-size: 0.85rem; color: #6b7280;">${description || ''}</div>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 1.5rem; font-weight: 700; color: #1f2937;">${score}/${max}</div>
+                    <div style="font-size: 0.85rem; color: #6b7280;">${percentage.toFixed(1)}%</div>
+                </div>
+            </div>
+            <div style="background: #e5e7eb; height: 8px; border-radius: 4px; overflow: hidden;">
+                <div style="background: ${statusColor}; height: 100%; width: ${percentage}%; transition: width 0.3s;"></div>
+            </div>
+        </div>
+    `;
+}
+
+function closeValidationModal() {
+    document.getElementById('validationModal').style.display = 'none';
+    document.body.style.overflow = 'auto';
+}
+
+// Close modal when clicking outside
+document.getElementById('validationModal')?.addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeValidationModal();
+    }
+});
+</script>
 
 {% endblock %}

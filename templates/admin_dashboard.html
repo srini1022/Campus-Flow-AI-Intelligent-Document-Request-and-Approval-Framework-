@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Admin Dashboard</h2>
+    
+    <!-- Add Student Section -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">➕ Add New Student</h4>
+        </div>
+        <div class="card-body">
+            <p class="card-text">
+                Add a new student to the system. A unique 8-digit password will be generated automatically.
+                The student must reset their password and complete their profile on first login.
+            </p>
+            
+            <form method="POST" action="{{ url_for('main.admin_add_student') }}">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="name">Full Name <span class="text-danger">*</span></label>
+                            <input type="text" name="name" id="name" class="form-control" required placeholder="Enter student name">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="usn">USN (Register Number) <span class="text-danger">*</span></label>
+                            <input type="text" name="usn" id="usn" class="form-control" required placeholder="e.g., 1RV21CS001">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="email">Email <span class="text-danger">*</span></label>
+                            <input type="email" name="email" id="email" class="form-control" required placeholder="student@example.com">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="phone">Phone Number <span class="text-danger">*</span></label>
+                            <input type="tel" name="phone" id="phone" class="form-control" required placeholder="e.g., 9876543210" pattern="[0-9]{10,11}">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="department">Department <span class="text-danger">*</span></label>
+                            <select name="department" id="department" class="form-control" required>
+                                <option value="">-- Select Department --</option>
+                                <option value="Computer Science and Engineering">Computer Science and Engineering</option>
+                                <option value="Electronics and Communication Engineering">Electronics and Communication Engineering</option>
+                                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                <option value="Civil Engineering">Civil Engineering</option>
+                                <option value="Electrical and Electronics Engineering">Electrical and Electronics Engineering</option>
+                                <option value="Information Science and Engineering">Information Science and Engineering</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="faculty">Faculty <span class="text-danger">*</span></label>
+                            <select name="faculty" id="faculty" class="form-control" required>
+                                <option value="">-- Select Faculty --</option>
+                                <option value="FET">FET (Faculty of Engineering and Technology)</option>
+                                <option value="FAD">FAD (Faculty of Arts and Design)</option>
+                                <option value="FNS">FNS (Faculty of Natural Sciences)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="semester">Semester <span class="text-danger">*</span></label>
+                            <select name="semester" id="semester" class="form-control" required>
+                                <option value="">-- Select Semester --</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="fee_status">Fee Status <span class="text-danger">*</span></label>
+                            <select name="fee_status" id="fee_status" class="form-control" required>
+                                <option value="">-- Select Status --</option>
+                                <option value="Paid">Paid</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Partial">Partial</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-user-plus"></i> Add Student
+                </button>
+            </form>
+            
+            {% if new_student %}
+            <div class="alert alert-success mt-4">
+                <h5>✅ Student Added Successfully!</h5>
+                <p><strong>Distribute these credentials to the student:</strong></p>
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered bg-white">
+                        <tr>
+                            <th>Name</th>
+                            <td>{{ new_student['name'] }}</td>
+                        </tr>
+                        <tr>
+                            <th>USN (Username)</th>
+                            <td><strong>{{ new_student['usn'] }}</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Email</th>
+                            <td>{{ new_student['email'] }}</td>
+                        </tr>
+                        <tr>
+                            <th>Phone</th>
+                            <td>{{ new_student['phone'] }}</td>
+                        </tr>
+                        <tr>
+                            <th>Password</th>
+                            <td><code style="font-size: 1.2rem; color: #d63384;">{{ new_student['password'] }}</code></td>
+                        </tr>
+                    </table>
+                </div>
+                <p class="mb-0"><small class="text-muted">⚠️ The student must reset this password on first login.</small></p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- All Students Section -->
+    <div class="card mb-4">
+        <div class="card-header bg-secondary text-white">
+            <h4 class="mb-0">👥 All Students</h4>
+        </div>
+        <div class="card-body">
+            {% if students %}
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>USN</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Semester</th>
+                            <th>Fee Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student['name'] }}</td>
+                            <td><strong>{{ student['usn'] }}</strong></td>
+                            <td>{{ student['email'] }}</td>
+                            <td>{{ student['department'] }}</td>
+                            <td>{{ student['semester'] }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'success' if student['fee_status'] == 'Paid' else 'warning' }}">
+                                    {{ student['fee_status'] }}
+                                </span>
+                            </td>
+                            <td>
+                                <form method="POST" action="{{ url_for('main.admin_remove_student', student_id=student['student_id']) }}" 
+                                      onsubmit="return confirm('⚠️ Are you sure you want to remove {{ student['name'] }}? This will delete all their data including requests and certificates!');" 
+                                      style="display: inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash"></i> Remove
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted">No students found. Add your first student above.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Statistics Section -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Total Students in System</h5>
+                    <h1 style="font-size: 3rem;">{{ stats['total_students'] }}</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
